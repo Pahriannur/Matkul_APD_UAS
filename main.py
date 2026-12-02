@@ -1,20 +1,23 @@
 from database import buat_tabel, isi_data_awal, tutup_koneksi
-from utils import bersihkan_layar, tunggu
+from rich.panel import Panel
+from utils import bersihkan_layar, tunggu, console
 from crud import tambah_pesanan, lihat_pesanan, edit_pesanan, hapus_pesanan
 from fitur import cari_nama, filter_status, urutkan_deadline, total_pendapatan
 
 
 def tampilkan_menu():
-    print("=== SISTEM PENCATATAN JOKI TUGAS ===")
-    print("1. Tambah Pesanan")
-    print("2. Lihat Pesanan")
-    print("3. Edit Pesanan")
-    print("4. Hapus Pesanan")
-    print("5. Cari berdasarkan nama pelanggan")
-    print("6. Filter berdasarkan status")
-    print("7. Urutkan berdasarkan deadline")
-    print("8. Total pendapatan")
-    print("9. Keluar")
+    isi = (
+        "1. Tambah Pesanan\n"
+        "2. Lihat Pesanan\n"
+        "3. Edit Pesanan\n"
+        "4. Hapus Pesanan\n"
+        "5. Cari berdasarkan nama pelanggan\n"
+        "6. Filter berdasarkan status\n"
+        "7. Urutkan berdasarkan deadline\n"
+        "8. Total pendapatan\n"
+        "9. Keluar"
+    )
+    console.print(Panel(isi, title="SISTEM PENCATATAN JOKI TUGAS", expand=False))
 
 
 def main():
@@ -48,6 +51,6 @@ def main():
         else:
             print("Pilihan tidak valid!")
         tunggu()
-
+        
 
 main()

@@ -5,7 +5,9 @@ from utils import (
     input_status,
     input_deadline,
     validasi_tanggal,
+    rapikan_tanggal,
     cari_by_id,
+    susun_ulang_id,
     tampilkan_tabel,
 )
 
@@ -33,6 +35,7 @@ def lihat_pesanan():
 
 
 def edit_pesanan():
+    lihat_pesanan()
     id_cari = input("Masukkan ID pesanan yang diedit: ")
     pesanan = cari_by_id(id_cari)
     if pesanan is None:
@@ -52,6 +55,7 @@ def edit_pesanan():
     jenis_baru = input("Jenis tugas [" + jenis + "]: ")
     matkul_baru = input("Mata kuliah [" + matkul + "]: ")
     deadline_baru = input("Deadline [" + deadline + "]: ")
+    deadline_baru = rapikan_tanggal(deadline_baru)
     harga_teks = input("Harga [" + str(harga) + "]: ")
     print("Status: 1. Menunggu  2. Proses  3. Selesai")
     pilih_status = input("Status baru (1-3, kosong = tetap): ")
@@ -84,6 +88,7 @@ def edit_pesanan():
 
 
 def hapus_pesanan():
+    lihat_pesanan()
     id_cari = input("Masukkan ID pesanan yang dihapus: ")
     pesanan = cari_by_id(id_cari)
     if pesanan is None:
@@ -94,6 +99,7 @@ def hapus_pesanan():
     if yakin == "Y" or yakin == "y":
         kursor.execute("DELETE FROM pesanan WHERE id = ?", (pesanan[0],))
         koneksi.commit()
+        susun_ulang_id()
         print("Pesanan berhasil dihapus!")
     else:
         print("Penghapusan dibatalkan.")
